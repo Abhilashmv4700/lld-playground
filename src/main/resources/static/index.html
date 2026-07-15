@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorcerer's Arena: Magic Duel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0c0b14;
+            --panel-bg: rgba(30, 25, 50, 0.4);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-purple: #9d4edd;
+            --accent-pink: #ff007f;
+            --accent-blue: #00b4d8;
+            --text-main: #f3f0fc;
+            --text-muted: #a09cb0;
+            --health-color: #e63946;
+            --mana-color: #3a86c8;
+            --shield-color: #00b4d8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 50%, #1e1233 0%, #0c0b14 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, #e0aaff, #ff007f, #00f5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h1 span {
+            font-size: 1rem;
+            background: rgba(255, 0, 127, 0.15);
+            color: var(--accent-pink);
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            -webkit-text-fill-color: initial;
+            -webkit-background-clip: initial;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Screen States */
+        .screen {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Lobby Card styling */
+        .lobby-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .lobby-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .glass-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(157, 77, 221, 0.3);
+        }
+
+        .lobby-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 10px rgba(157, 77, 221, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-purple), #7b2cbf);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(123, 44, 191, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(123, 44, 191, 0.6);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, var(--accent-pink), #c2005f);
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+        }
+
+        .btn-pink:hover {
+            box-shadow: 0 6px 20px rgba(255, 0, 127, 0.6);
+        }
+
+        /* Match Screen Layout */
+        .match-info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-bg);
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .room-code-badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            color: var(--accent-blue);
+            cursor: pointer;
+        }
+
+        .arena {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .arena {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .wizard-pod {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+        }
+
+        .wizard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .wizard-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wizard-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            border: 2px solid var(--border-color);
+        }
+
+        .player1-pod .wizard-avatar {
+            background: radial-gradient(circle, #e0aaff, #9d4edd);
+        }
+
+        .player2-pod .wizard-avatar {
+            background: radial-gradient(circle, #ffccd5, #ff007f);
+        }
+
+        /* Stat Bars */
+        .stat-bar-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-bar {
+            width: 100%;
+            height: 24px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .stat-fill {
+            height: 100%;
+            width: 100%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .health-fill {
+            background: linear-gradient(to right, #9d0208, #d00000, #ff0000);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+
+        .mana-fill {
+            background: linear-gradient(to right, #03045e, #0077b6, #00b4d8);
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.3);
+        }
+
+        .shield-fill {
+            background: linear-gradient(to right, #ade8f4, #00b4d8);
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.5);
+        }
+
+        .stat-value {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .action-indicator {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Spell Selection Grid */
+        .spellbook-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .spells-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+        }
+
+        .spell-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            height: 180px;
+        }
+
+        .spell-card:hover:not(.disabled) {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            background: rgba(157, 77, 221, 0.08);
+            box-shadow: 0 8px 20px rgba(157, 77, 221, 0.15);
+        }
+
+        .spell-card.selected {
+            background: linear-gradient(135deg, rgba(157, 77, 221, 0.2), rgba(255, 0, 127, 0.1));
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+        }
+
+        .spell-card.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .spell-icon {
+            font-size: 2.2rem;
+            transition: transform 0.3s;
+        }
+
+        .spell-card:hover:not(.disabled) .spell-icon {
+            transform: scale(1.15);
+        }
+
+        .spell-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .spell-cost {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            background: rgba(0, 180, 216, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .spell-desc {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.2;
+        }
+
+        /* Game Logs */
+        .logs-section {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .logs-section {
+                grid-column: span 1;
+            }
+        }
+
+        .logs-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            scroll-behavior: smooth;
+        }
+
+        .log-entry {
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            padding-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .log-turn-header {
+            color: var(--accent-purple);
+            font-weight: 700;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 8px;
+            margin-top: 4px;
+        }
+
+        .log-damage { color: var(--health-color); }
+        .log-heal { color: #52b788; }
+        .log-shield { color: var(--accent-blue); }
+        .log-mana { color: #b7094c; }
+
+        /* Waiting overlays */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(12, 11, 20, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            z-index: 10;
+            border-radius: 12px;
+        }
+
+        /* Game Over Screen */
+        .game-over-panel {
+            text-align: center;
+            padding: 50px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            background: radial-gradient(circle, rgba(157, 77, 221, 0.15) 0%, rgba(12, 11, 20, 0.4) 100%);
+        }
+
+        .game-over-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ff007f, #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .winner-display {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top-color: var(--accent-purple);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Screen Shake and flash animations for battle feedback */
+        .shake {
+            animation: shake 0.4s ease-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .flash-red {
+            animation: flash-red 0.3s ease-out;
+        }
+
+        @keyframes flash-red {
+            0% { box-shadow: 0 0 0 0 rgba(255,0,0,0); }
+            50% { box-shadow: 0 0 30px 10px rgba(255, 0, 0, 0.4); }
+            100% { box-shadow: 0 0 0 0 rgba(255,0,0,0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sorcerer's Arena <span>Beta</span></h1>
+        <div id="connection-status" style="font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--text-muted);" id="status-dot"></div>
+            <span id="status-text">Disconnected</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- LOBBY SCREEN -->
+        <section id="lobby-screen" class="screen active">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h2 style="font-size: 2rem; font-weight: 800; color: #fff;">Duel Your Friend in Real-Time</h2>
+                <p style="color: var(--text-muted); margin-top: 5px;">Configure your room, invite Amit, and cast powerful spells</p>
+            </div>
+            
+            <div class="lobby-container">
+                <!-- Create Game -->
+                <div class="glass-card">
+                    <div class="lobby-title">🔮 Create New Arena</div>
+                    <div class="input-group">
+                        <label for="create-name">Your Wizard Name</label>
+                        <input type="text" id="create-name" placeholder="e.g. Abhilash" value="Abhilash">
+                    </div>
+                    <button class="btn" id="btn-create" onclick="createGame()">Create Match</button>
+                </div>
+
+                <!-- Join Game -->
+                <div class="glass-card">
+                    <div class="lobby-title">🚪 Join Arena</div>
+                    <div class="input-group">
+                        <label for="join-name">Your Wizard Name</label>
+                        <input type="text" id="join-name" placeholder="e.g. Amit" value="Amit">
+                    </div>
+                    <div class="input-group">
+                        <label for="join-room">4-Digit Room Code</label>
+                        <input type="text" id="join-room" placeholder="e.g. 8421" maxlength="4">
+                    </div>
+                    <button class="btn btn-pink" id="btn-join" onclick="joinGame()">Join Match</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DUEL SCREEN -->
+        <section id="duel-screen" class="screen">
+            <div class="match-info-bar">
+                <div>
+                    <span style="font-weight: 600; color: var(--text-muted);">Duel Room:</span>
+                    <span class="room-code-badge" id="display-room-code" onclick="navigator.clipboard.writeText(this.innerText)">0000</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 10px;">(Click to copy)</span>
+                </div>
+                <div id="turn-display" style="font-weight: 600; color: var(--accent-pink);">Turn 1</div>
+            </div>
+
+            <div class="arena">
+                <!-- Player 1 (Local Player) -->
+                <div class="glass-card wizard-pod player1-pod" id="player-local-pod">
+                    <div class="wizard-header">
+                        <div class="wizard-name">
+                            <div class="wizard-avatar">🧙</div>
+                            <span id="player-local-name">Abhilash</span>
+                        </div>
+                        <div class="action-indicator" id="player-local-status">Thinking...</div>
+                    </div>
+
+                    <!-- HP Bar -->
+                    <div class="stat-bar-container">
+                        <div class="stat-label">
+                            <span>HEALTH (HP)</span>
+                            <span id="player-local-hp-label">100/100</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill health-fill" id="player-local-hp-bar" style="width: 100%;"></div>
+                            <div class="stat-value" id="player-local-hp-val">100</div>
+                        </div>
+                    </div>
+
+                    <!-- Mana Bar -->
+                    <div class="stat-bar-container">
+                        <div class="stat-label">
+                            <span>MANA</span>
+                            <span id="player-local-mana-label">20/100</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill mana-fill" id="player-local-mana-bar" style="width: 20%;"></div>
+                            <div class="stat-value" id="player-local-mana-val">20</div>
+                        </div>
+                    </div>
+
+                    <!-- Shield Bar -->
+                    <div class="stat-bar-container" id="player-local-shield-group" style="display: none;">
+                        <div class="stat-label">
+                            <span>SHIELD ACTIVE</span>
+                            <span id="player-local-shield-label">0</span>
+                        </div>
+                        <div class="stat-bar" style="height: 16px;">
+                            <div class="stat-fill shield-fill" id="player-local-shield-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Spell Book Selection -->
+                    <div class="spellbook-section">
+                        <label>Your Spellbook</label>
+                        <div class="spells-grid" id="spells-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player 2 (Opponent Player) -->
+                <div class="glass-card wizard-pod player2-pod" id="player-remote-pod">
+                    <!-- Overlay if Player 2 hasn't joined -->
+                    <div class="overlay" id="waiting-for-opponent-overlay">
+                        <div class="spinner"></div>
+                        <h3 style="font-weight: 600;">Waiting for Opponent to Join...</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Share room code <span id="share-code-text" style="color: var(--accent-blue); font-weight: bold;">0000</span> with Amit</p>
+                    </div>
+
+                    <div class="wizard-header">
+                        <div class="wizard-name">
+                            <div class="wizard-avatar">🧙</div>
+                            <span id="player-remote-name">Opponent</span>
+                        </div>
+                        <div class="action-indicator" id="player-remote-status">Thinking...</div>
+                    </div>
+
+                    <!-- HP Bar -->
+                    <div class="stat-bar-container">
+                        <div class="stat-label">
+                            <span>HEALTH (HP)</span>
+                            <span id="player-remote-hp-label">100/100</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill health-fill" id="player-remote-hp-bar" style="width: 100%;"></div>
+                            <div class="stat-value" id="player-remote-hp-val">100</div>
+                        </div>
+                    </div>
+
+                    <!-- Mana Bar -->
+                    <div class="stat-bar-container">
+                        <div class="stat-label">
+                            <span>MANA</span>
+                            <span id="player-remote-mana-label">20/100</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill mana-fill" id="player-remote-mana-bar" style="width: 20%;"></div>
+                            <div class="stat-value" id="player-remote-mana-val">20</div>
+                        </div>
+                    </div>
+
+                    <!-- Shield Bar -->
+                    <div class="stat-bar-container" id="player-remote-shield-group" style="display: none;">
+                        <div class="stat-label">
+                            <span>SHIELD ACTIVE</span>
+                            <span id="player-remote-shield-label">0</span>
+                        </div>
+                        <div class="stat-bar" style="height: 16px;">
+                            <div class="stat-fill shield-fill" id="player-remote-shield-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Action selection blocking screen -->
+                    <div class="overlay" id="waiting-for-resolution-overlay" style="display: none;">
+                        <div class="spinner"></div>
+                        <h3 style="font-weight: 600;">Spell Cast!</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Waiting for opponent to commit their action...</p>
+                    </div>
+                </div>
+
+                <!-- Battle Logs -->
+                <div class="logs-section">
+                    <div class="lobby-title">📜 Combat Resolution Logs</div>
+                    <div class="logs-box" id="logs-box">
+                        <div class="log-entry">Waiting for both sorcerers to enter the arena...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME OVER SCREEN -->
+        <section id="game-over-screen" class="screen">
+            <div class="glass-card game-over-panel">
+                <div class="game-over-title">⚔️ DUEL RESOLVED ⚔️</div>
+                <div class="winner-display" id="winner-display">Draw!</div>
+                <p id="game-over-desc" style="color: var(--text-muted); font-size: 1.1rem; max-width: 500px;"></p>
+                <button class="btn btn-pink" style="margin-top: 15px; padding: 15px 40px;" onclick="goToLobby()">Return to Tower</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let myName = '';
+        let roomId = '';
+        let pollingInterval = null;
+        let lastLoggedTurn = 0;
+        let spells = [];
+
+        // Audio synthesizer for spell-casting sound effects
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                if (type === 'fire') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(100, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.35);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'shield') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                } else if (type === 'heal') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(500, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                }
+            } catch (e) { console.log(e); }
+        }
+
+        // Fetch Spell List when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch('/api/v1/game/spells')
+                .then(res => res.json())
+                .then(data => {
+                    spells = data;
+                });
+        });
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function updateStatusDot(isActive, text) {
+            const dot = document.getElementById('status-dot');
+            const textEl = document.getElementById('status-text');
+            if (isActive) {
+                dot.style.backgroundColor = 'var(--accent-purple)';
+                dot.style.boxShadow = '0 0 8px var(--accent-purple)';
+                textEl.innerText = text;
+            } else {
+                dot.style.backgroundColor = 'var(--text-muted)';
+                dot.style.boxShadow = 'none';
+                textEl.innerText = text;
+            }
+        }
+
+        function createGame() {
+            const nameInput = document.getElementById('create-name').value.trim();
+            if (!nameInput) return alert('Enter your Wizard Name!');
+            myName = nameInput;
+
+            fetch(`/api/v1/game/create?playerName=${encodeURIComponent(myName)}`, { method: 'POST' })
+                .then(res => res.json())
+                .then(session => {
+                    if (session.error) return alert(session.error);
+                    roomId = session.roomId;
+                    setupArenaUI(session);
+                    startPolling();
+                });
+        }
+
+        function joinGame() {
+            const nameInput = document.getElementById('join-name').value.trim();
+            const roomInput = document.getElementById('join-room').value.trim();
+            if (!nameInput || !roomInput) return alert('Enter name and room code!');
+            myName = nameInput;
+            roomId = roomInput;
+
+            fetch(`/api/v1/game/join?roomId=${roomId}&playerName=${encodeURIComponent(myName)}`, { method: 'POST' })
+                .then(res => {
+                    if (!res.ok) return res.json().then(e => { throw new Error(e.error) });
+                    return res.json();
+                })
+                .then(session => {
+                    setupArenaUI(session);
+                    startPolling();
+                })
+                .catch(err => alert(err.message));
+        }
+
+        function setupArenaUI(session) {
+            document.getElementById('display-room-code').innerText = session.roomId;
+            document.getElementById('share-code-text').innerText = session.roomId;
+            showScreen('duel-screen');
+            renderSpells(session);
+            syncState(session);
+        }
+
+        function startPolling() {
+            updateStatusDot(true, 'Live Sync Connected');
+            if (pollingInterval) clearInterval(pollingInterval);
+            pollingInterval = setInterval(() => {
+                fetch(`/api/v1/game/state/${roomId}`)
+                    .then(res => res.json())
+                    .then(session => syncState(session))
+                    .catch(() => updateStatusDot(false, 'Sync Reconnecting...'));
+            }, 1000);
+        }
+
+        function stopPolling() {
+            if (pollingInterval) {
+                clearInterval(pollingInterval);
+                pollingInterval = null;
+            }
+            updateStatusDot(false, 'Disconnected');
+        }
+
+        function renderSpells(session) {
+            const list = document.getElementById('spells-list');
+            list.innerHTML = '';
+
+            const spellIcons = {
+                'FIREBALL': '🔥',
+                'LIGHTNING': '⚡',
+                'SHIELD': '❄️',
+                'MEDITATE': '🧘',
+                'SPELLSTEAL': '🔮',
+                'ULTIMATE': '💀'
+            };
+
+            spells.forEach(spell => {
+                const card = document.createElement('div');
+                card.className = `spell-card`;
+                card.id = `spell-${spell.name}`;
+                card.innerHTML = `
+                    <div class="spell-icon">${spellIcons[spell.name] || '✨'}</div>
+                    <div class="spell-name">${spell.displayName}</div>
+                    <div class="spell-cost">${spell.manaCost} MP</div>
+                    <div class="spell-desc">${spell.description}</div>
+                `;
+                card.onclick = () => selectSpell(spell);
+                list.appendChild(card);
+            });
+        }
+
+        function selectSpell(spell) {
+            const currentMana = parseInt(document.getElementById('player-local-mana-val').innerText);
+            if (spell.manaCost > currentMana) {
+                alert('Not enough Mana to cast this spell!');
+                return;
+            }
+
+            // Disable clicking other spells and add selection status
+            document.querySelectorAll('.spell-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById(`spell-${spell.name}`).classList.add('selected');
+
+            // Play feedback sound
+            if (spell.name === 'SHIELD') playSound('shield');
+            else if (spell.name === 'MEDITATE') playSound('heal');
+            else playSound('fire');
+
+            // Post action to backend
+            fetch(`/api/v1/game/action?roomId=${roomId}&playerName=${encodeURIComponent(myName)}&action=${spell.name}`, { method: 'POST' })
+                .then(res => res.json())
+                .then(session => {
+                    syncState(session);
+                });
+        }
+
+        function syncState(session) {
+            const isPlayer1 = session.player1.name === myName;
+            const me = isPlayer1 ? session.player1 : session.player2;
+            const opp = isPlayer1 ? session.player2 : session.player1;
+
+            // Update local player details
+            document.getElementById('player-local-name').innerText = me.name;
+            updateStats('player-local', me);
+
+            // Update spell card disabled status based on current mana
+            spells.forEach(spell => {
+                const el = document.getElementById(`spell-${spell.name}`);
+                if (el) {
+                    if (spell.manaCost > me.mana) {
+                        el.classList.add('disabled');
+                    } else {
+                        el.classList.remove('disabled');
+                    }
+                }
+            });
+
+            // If opponent hasn't joined yet
+            if (!opp) {
+                document.getElementById('waiting-for-opponent-overlay').style.display = 'flex';
+                return;
+            } else {
+                document.getElementById('waiting-for-opponent-overlay').style.display = 'none';
+            }
+
+            // Update opponent details
+            document.getElementById('player-remote-name').innerText = opp.name;
+            updateStats('player-remote', opp);
+
+            // Action Selection Overlays
+            const waitingForOpponentSelection = me.selectedAction !== null && opp.selectedAction === null;
+            document.getElementById('waiting-for-resolution-overlay').style.display = waitingForOpponentSelection ? 'flex' : 'none';
+
+            // Show status tags
+            document.getElementById('player-local-status').innerText = me.selectedAction ? 'Ready ⚡' : 'Thinking...';
+            document.getElementById('player-remote-status').innerText = opp.selectedAction ? 'Ready ⚡' : 'Thinking...';
+
+            document.getElementById('turn-display').innerText = `Turn ${session.turnNumber}`;
+
+            // Sync Combat logs
+            syncLogs(session.logs);
+
+            // Check if game is over
+            if (session.gameOver) {
+                stopPolling();
+                showScreen('game-over-screen');
+                const winnerDisplay = document.getElementById('winner-display');
+                const winnerDesc = document.getElementById('game-over-desc');
+                
+                if (session.winnerName === 'Draw') {
+                    winnerDisplay.innerText = "It's a DRAW!";
+                    winnerDesc.innerText = "You both fought valiently, but the arena claimed you both.";
+                } else if (session.winnerName === myName) {
+                    winnerDisplay.innerText = "🏆 Victory!";
+                    winnerDesc.innerText = `You defeated the wizard ${opp.name} in a magical showdown!`;
+                    playSound('heal');
+                } else {
+                    winnerDisplay.innerText = "💀 Defeated";
+                    winnerDesc.innerText = `${opp.name} proved to be the stronger sorcerer. Train harder and duel again.`;
+                }
+            }
+        }
+
+        function updateStats(prefix, player) {
+            // HP
+            document.getElementById(`${prefix}-hp-label`).innerText = `${player.hp}/100`;
+            document.getElementById(`${prefix}-hp-bar`).style.width = `${player.hp}%`;
+            const hpVal = document.getElementById(`${prefix}-hp-val`);
+            
+            // HP Shake and flash effect if health drops
+            const oldHp = parseInt(hpVal.innerText);
+            if (player.hp < oldHp) {
+                const pod = document.getElementById(`${prefix}-pod`);
+                pod.classList.add('shake', 'flash-red');
+                setTimeout(() => pod.classList.remove('shake', 'flash-red'), 400);
+            }
+            hpVal.innerText = player.hp;
+
+            // Mana
+            document.getElementById(`${prefix}-mana-label`).innerText = `${player.mana}/100`;
+            document.getElementById(`${prefix}-mana-bar`).style.width = `${player.mana}%`;
+            document.getElementById(`${prefix}-mana-val`).innerText = player.mana;
+
+            // Shield
+            const shieldGroup = document.getElementById(`${prefix}-shield-group`);
+            if (player.shield > 0) {
+                shieldGroup.style.display = 'flex';
+                document.getElementById(`${prefix}-shield-label`).innerText = player.shield;
+                document.getElementById(`${prefix}-shield-bar`).style.width = `${Math.min(100, (player.shield / 30) * 100)}%`;
+            } else {
+                shieldGroup.style.display = 'none';
+            }
+        }
+
+        function syncLogs(logs) {
+            const logsBox = document.getElementById('logs-box');
+            logsBox.innerHTML = '';
+            
+            logs.forEach(log => {
+                const div = document.createElement('div');
+                div.className = 'log-entry';
+                
+                // Color formatting
+                if (log.includes('---')) {
+                    div.className += ' log-turn-header';
+                } else if (log.includes('damage') || log.includes('took')) {
+                    div.className += ' log-damage';
+                } else if (log.includes('Shield')) {
+                    div.className += ' log-shield';
+                } else if (log.includes('meditated') || log.includes('wins')) {
+                    div.className += ' log-heal';
+                } else if (log.includes('mana') || log.includes('Mana')) {
+                    div.className += ' log-mana';
+                }
+                
+                div.innerText = log;
+                logsBox.appendChild(div);
+            });
+            
+            // Scroll to bottom
+            logsBox.scrollTop = logsBox.scrollHeight;
+        }
+
+        function goToLobby() {
+            showScreen('lobby-screen');
+            document.getElementById('logs-box').innerHTML = '<div class="log-entry">Waiting for both sorcerers to enter the arena...</div>';
+            document.getElementById('create-name').value = myName;
+            document.getElementById('join-name').value = myName === 'Abhilash' ? 'Amit' : 'Abhilash';
+            roomId = '';
+        }
+    </script>
+</body>
+</html>
