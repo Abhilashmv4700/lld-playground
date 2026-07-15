@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arcade Tower: XOX & Magic Duel</title>
+    <title>XOX: Tic-Tac-Toe Duel</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -58,7 +58,6 @@
             -webkit-text-fill-color: transparent;
             text-transform: uppercase;
             letter-spacing: 2px;
-            cursor: pointer;
         }
 
         main {
@@ -69,6 +68,7 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: center;
         }
 
         .screen {
@@ -104,60 +104,6 @@
             position: relative;
         }
 
-        /* Menu Selection Styling */
-        .game-selector-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-            width: 100%;
-            max-width: 600px;
-            margin-top: 30px;
-        }
-
-        .game-card {
-            background: linear-gradient(135deg, rgba(30, 20, 50, 0.4), rgba(15, 10, 30, 0.6));
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 30px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-        }
-
-        .game-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-purple);
-            box-shadow: 0 10px 30px rgba(157, 77, 221, 0.2);
-            background: linear-gradient(135deg, rgba(157, 77, 221, 0.1), rgba(0, 245, 255, 0.03));
-        }
-
-        .game-icon {
-            font-size: 3.5rem;
-            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
-            transition: transform 0.3s;
-        }
-
-        .game-card:hover .game-icon {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .game-info h3 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 5px;
-        }
-
-        .game-info p {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            line-height: 1.4;
-        }
-
-        /* Buttons & Inputs */
         .btn {
             background: linear-gradient(135deg, var(--accent-purple), #7b2cbf);
             color: white;
@@ -199,7 +145,6 @@
         .btn-outline:hover {
             background: rgba(255, 255, 255, 0.05);
             border-color: rgba(255,255,255,0.2);
-            box-shadow: none;
         }
 
         .input-group {
@@ -313,7 +258,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(8, 7, 16, 0.9);
+            background: rgba(8, 7, 16, 0.95);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -346,165 +291,12 @@
             color: var(--accent-cyan);
             font-weight: 600;
         }
-
-        /* Dynamic classes for magic duel spell cards from previous implementation */
-        .arena {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            width: 100%;
-        }
-
-        @media (max-width: 900px) {
-            .arena {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .spells-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 15px;
-        }
-
-        .spell-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-            height: 160px;
-        }
-
-        .spell-card:hover:not(.disabled) {
-            transform: translateY(-3px);
-            border-color: var(--accent-purple);
-            background: rgba(157, 77, 221, 0.08);
-        }
-
-        .spell-card.selected {
-            background: linear-gradient(135deg, rgba(157, 77, 221, 0.2), rgba(255, 0, 127, 0.1));
-            border-color: var(--accent-pink);
-        }
-
-        .spell-card.disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .spell-icon {
-            font-size: 1.8rem;
-        }
-
-        .spell-name {
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: #fff;
-        }
-
-        .spell-cost {
-            font-size: 0.7rem;
-            color: var(--accent-cyan);
-            background: rgba(0, 245, 255, 0.1);
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-
-        .spell-desc {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-        }
-
-        .stat-bar-container {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .stat-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .stat-bar {
-            width: 100%;
-            height: 20px;
-            background: rgba(0, 0, 0, 0.4);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            position: relative;
-        }
-
-        .stat-fill {
-            height: 100%;
-            width: 100%;
-            transition: width 0.4s;
-        }
-
-        .health-fill {
-            background: linear-gradient(to right, #9d0208, #d00000);
-        }
-
-        .mana-fill {
-            background: linear-gradient(to right, #0077b6, #00b4d8);
-        }
-
-        .shield-fill {
-            background: linear-gradient(to right, #ade8f4, #00b4d8);
-        }
-
-        .stat-value {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .logs-box {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 15px;
-            height: 140px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .log-entry {
-            border-bottom: 1px solid rgba(255,255,255,0.02);
-            padding-bottom: 3px;
-        }
-
-        .action-indicator {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 5px 10px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            font-size: 0.8rem;
-        }
     </style>
 </head>
 <body>
 
     <header>
-        <h1 onclick="goToMenu()">Arcade Tower</h1>
+        <h1 onclick="goToLobby()">XOX Arena</h1>
         <div id="connection-status" style="font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px;">
             <div style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--text-muted);" id="status-dot"></div>
             <span id="status-text">Ready</span>
@@ -512,38 +304,11 @@
     </header>
 
     <main>
-        <!-- SCREEN 1: MAIN MENU -->
-        <section id="menu-screen" class="screen active">
+        <!-- SCREEN 1: XOX LOBBY -->
+        <section id="xox-lobby-screen" class="screen active">
             <div style="text-align: center; margin-bottom: 10px;">
-                <h2 style="font-size: 1.8rem; font-weight: 800; color: #fff;">Choose Your Challenge</h2>
-                <p style="color: var(--text-muted); margin-top: 5px;">Pick a game to play locally on one screen or online with Amit</p>
-            </div>
-            
-            <div class="game-selector-grid">
-                <!-- XOX Card -->
-                <div class="game-card" onclick="openXoxLobby()">
-                    <div class="game-icon">❌⭕</div>
-                    <div class="game-info">
-                        <h3>XOX (Tic-Tac-Toe)</h3>
-                        <p>The classic alignment game. Line up three X's or O's to claim victory. Simple, fun, and fast.</p>
-                    </div>
-                </div>
-
-                <!-- Magic Card -->
-                <div class="game-card" onclick="openMagicLobby()">
-                    <div class="game-icon">🔮⚔️</div>
-                    <div class="game-info">
-                        <h3>Sorcerer's Arena</h3>
-                        <p>A strategic spellcasters' card duel. Predict moves simultaneously, manage your mana, and duel with spells.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SCREEN 2: XOX LOBBY -->
-        <section id="xox-lobby-screen" class="screen">
-            <div style="text-align: center; margin-bottom: 10px;">
-                <h2 style="font-size: 1.6rem; font-weight: 800; color: #fff;">❌⭕ Tic-Tac-Toe Setup</h2>
+                <h2 style="font-size: 1.8rem; font-weight: 800; color: #fff;">❌⭕ Tic-Tac-Toe Game</h2>
+                <p style="color: var(--text-muted); margin-top: 5px;">Play locally on one screen or online with Amit</p>
             </div>
             
             <div style="display: flex; gap: 20px; width: 100%; max-width: 700px; justify-content: center; margin-top: 20px;">
@@ -580,16 +345,15 @@
                     </div>
                 </div>
             </div>
-            <button class="btn btn-outline" style="margin-top: 20px;" onclick="goToMenu()">Back to Menu</button>
         </section>
 
-        <!-- SCREEN 3: XOX ARENA -->
+        <!-- SCREEN 2: XOX ARENA -->
         <section id="xox-game-screen" class="screen">
             <div class="glass-card" style="max-width: 400px; padding: 25px;">
                 <!-- Online Waiting overlay -->
                 <div class="overlay" id="xox-waiting-overlay" style="display: none;">
                     <div class="spinner"></div>
-                    <h3 style="color: #fff;">Waiting for Opponent...</h3>
+                    <h3 style="color: #fff;">Waiting for Amit...</h3>
                     <p style="color: var(--text-muted); font-size: 0.9rem;">Share room code <span class="room-badge" id="xox-share-code">0000</span> with Amit</p>
                 </div>
 
@@ -598,7 +362,7 @@
                     <h2 id="xox-win-title" style="font-size: 2.2rem; font-weight: 800;">🏆 Winner!</h2>
                     <p id="xox-win-desc" style="color: var(--text-muted);"></p>
                     <button class="btn btn-pink" style="margin-top: 10px;" onclick="resetXox()">Play Again</button>
-                    <button class="btn btn-outline" onclick="goToMenu()">Exit to Menu</button>
+                    <button class="btn btn-outline" onclick="goToLobby()">Exit to Lobby</button>
                 </div>
 
                 <div class="xox-status-header">
@@ -631,175 +395,8 @@
 
                 <div style="display: flex; gap: 10px; width: 100%;">
                     <button class="btn btn-outline" style="flex: 1;" onclick="resetXox()">Reset</button>
-                    <button class="btn btn-outline" style="flex: 1;" onclick="goToMenu()">Exit</button>
+                    <button class="btn btn-outline" style="flex: 1;" onclick="goToLobby()">Exit</button>
                 </div>
-            </div>
-        </section>
-
-        <!-- SCREEN 4: MAGIC DUEL LOBBY -->
-        <section id="magic-lobby-screen" class="screen">
-            <div style="text-align: center; margin-bottom: 10px;">
-                <h2 style="font-size: 1.6rem; font-weight: 800; color: #fff;">🔮 Sorcerer's Arena Lobby</h2>
-            </div>
-            
-            <div style="display: flex; gap: 20px; width: 100%; max-width: 700px; justify-content: center; margin-top: 20px;">
-                <!-- Create -->
-                <div class="glass-card" style="flex: 1;">
-                    <h3 style="color: #fff;">Create New Arena</h3>
-                    <div class="input-group">
-                        <label for="magic-create-name">Your Wizard Name</label>
-                        <input type="text" id="magic-create-name" value="Abhilash" placeholder="Abhilash">
-                    </div>
-                    <button class="btn" onclick="createMagicGame()">Create Match</button>
-                </div>
-
-                <!-- Join -->
-                <div class="glass-card" style="flex: 1;">
-                    <h3 style="color: #fff;">Join Arena</h3>
-                    <div class="input-group">
-                        <label for="magic-join-name">Your Wizard Name</label>
-                        <input type="text" id="magic-join-name" value="Amit" placeholder="Amit">
-                    </div>
-                    <div class="input-group">
-                        <label for="magic-join-code">4-Digit Room Code</label>
-                        <input type="text" id="magic-join-code" placeholder="Code" maxlength="4">
-                    </div>
-                    <button class="btn btn-pink" onclick="joinMagicGame()">Join Match</button>
-                </div>
-            </div>
-            <button class="btn btn-outline" style="margin-top: 20px;" onclick="goToMenu()">Back to Menu</button>
-        </section>
-
-        <!-- SCREEN 5: MAGIC DUEL ARENA -->
-        <section id="magic-game-screen" class="screen">
-            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 900px; background: var(--panel-bg); padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 10px;">
-                <div>
-                    <span style="color: var(--text-muted); font-size: 0.9rem;">Arena Room:</span>
-                    <span class="room-badge" id="magic-code-badge">0000</span>
-                </div>
-                <div id="magic-turn-display" style="font-weight: 600; color: var(--accent-pink);">Turn 1</div>
-            </div>
-
-            <div class="arena" style="max-width: 900px;">
-                <!-- Local Wizard -->
-                <div class="glass-card" style="padding: 20px;" id="magic-p1-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <h3 id="magic-p1-name" style="font-weight: 700; color: var(--accent-purple);">Abhilash</h3>
-                        <div class="action-indicator" id="magic-p1-indicator">Thinking...</div>
-                    </div>
-
-                    <!-- HP -->
-                    <div class="stat-bar-container">
-                        <div class="stat-label">
-                            <span>HEALTH (HP)</span>
-                            <span id="magic-p1-hp-label">100/100</span>
-                        </div>
-                        <div class="stat-bar">
-                            <div class="stat-fill health-fill" id="magic-p1-hp-bar" style="width: 100%;"></div>
-                            <div class="stat-value" id="magic-p1-hp-val">100</div>
-                        </div>
-                    </div>
-
-                    <!-- Mana -->
-                    <div class="stat-bar-container">
-                        <div class="stat-label">
-                            <span>MANA (MP)</span>
-                            <span id="magic-p1-mana-label">20/100</span>
-                        </div>
-                        <div class="stat-bar">
-                            <div class="stat-fill mana-fill" id="magic-p1-mana-bar" style="width: 20%;"></div>
-                            <div class="stat-value" id="magic-p1-mana-val">20</div>
-                        </div>
-                    </div>
-
-                    <!-- Shield -->
-                    <div class="stat-bar-container" id="magic-p1-shield-group" style="display: none;">
-                        <div class="stat-label">
-                            <span>SHIELD</span>
-                            <span id="magic-p1-shield-label">0</span>
-                        </div>
-                        <div class="stat-bar" style="height: 12px;">
-                            <div class="stat-fill shield-fill" id="magic-p1-shield-bar" style="width: 0%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="spellbook-section">
-                        <label>Your Spells</label>
-                        <div class="spells-grid" id="magic-spells-list"></div>
-                    </div>
-                </div>
-
-                <!-- Opponent Wizard -->
-                <div class="glass-card" style="padding: 20px; position: relative;" id="magic-p2-card">
-                    <div class="overlay" id="magic-opponent-overlay">
-                        <div class="spinner"></div>
-                        <h3 style="color: #fff;">Waiting for Amit...</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;">Join room code <span class="room-badge" id="magic-share-code">0000</span></p>
-                    </div>
-
-                    <div class="overlay" id="magic-wait-select-overlay" style="display: none;">
-                        <div class="spinner"></div>
-                        <h3 style="color: #fff;">Spell Cast!</h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem;">Waiting for opponent to choose...</p>
-                    </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <h3 id="magic-p2-name" style="font-weight: 700; color: var(--accent-pink);">Opponent</h3>
-                        <div class="action-indicator" id="magic-p2-indicator">Thinking...</div>
-                    </div>
-
-                    <!-- HP -->
-                    <div class="stat-bar-container">
-                        <div class="stat-label">
-                            <span>HEALTH (HP)</span>
-                            <span id="magic-p2-hp-label">100/100</span>
-                        </div>
-                        <div class="stat-bar">
-                            <div class="stat-fill health-fill" id="magic-p2-hp-bar" style="width: 100%;"></div>
-                            <div class="stat-value" id="magic-p2-hp-val">100</div>
-                        </div>
-                    </div>
-
-                    <!-- Mana -->
-                    <div class="stat-bar-container">
-                        <div class="stat-label">
-                            <span>MANA (MP)</span>
-                            <span id="magic-p2-mana-label">20/100</span>
-                        </div>
-                        <div class="stat-bar">
-                            <div class="stat-fill mana-fill" id="magic-p2-mana-bar" style="width: 20%;"></div>
-                            <div class="stat-value" id="magic-p2-mana-val">20</div>
-                        </div>
-                    </div>
-
-                    <!-- Shield -->
-                    <div class="stat-bar-container" id="magic-p2-shield-group" style="display: none;">
-                        <div class="stat-label">
-                            <span>SHIELD</span>
-                            <span id="magic-p2-shield-label">0</span>
-                        </div>
-                        <div class="stat-bar" style="height: 12px;">
-                            <div class="stat-fill shield-fill" id="magic-p2-shield-bar" style="width: 0%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Logs -->
-                <div class="logs-section" style="grid-column: span 2;">
-                    <label>Combat Logs</label>
-                    <div class="logs-box" id="magic-logs-box"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SCREEN 6: MAGIC DUEL OVER -->
-        <section id="magic-over-screen" class="screen">
-            <div class="glass-card" style="text-align: center; padding: 40px; align-items: center; gap: 20px;">
-                <h2 style="font-size: 2.2rem; font-weight: 800; color: #fff;">Duel Over</h2>
-                <div id="magic-winner-text" style="font-size: 1.6rem; font-weight: 700; color: var(--accent-pink);">Draw!</div>
-                <p id="magic-winner-desc" style="color: var(--text-muted);"></p>
-                <button class="btn btn-pink" style="padding: 12px 30px;" onclick="openMagicLobby()">Play Again</button>
-                <button class="btn btn-outline" onclick="goToMenu()">Main Menu</button>
             </div>
         </section>
     </main>
@@ -822,27 +419,24 @@
             } catch (e) {}
         }
 
-        // Shared Session Parameters
-        let gameMode = ''; // 'XOX' or 'MAGIC'
+        // Session Parameters
         let myName = '';
         let roomId = '';
         let isLocalGame = false;
         let syncInterval = null;
-        let spellsList = [];
 
         function showScreen(screenId) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
         }
 
-        function goToMenu() {
+        function goToLobby() {
             stopSync();
-            gameMode = '';
             myName = '';
             roomId = '';
             isLocalGame = false;
             updateStatusText('Ready');
-            showScreen('menu-screen');
+            showScreen('xox-lobby-screen');
         }
 
         function updateStatusText(text, active = false) {
@@ -865,19 +459,11 @@
             }
         }
 
-        // ==========================================
-        // XOX (TIC-TAC-TOE) SECTION
-        // ==========================================
-        function openXoxLobby() {
-            showScreen('xox-lobby-screen');
-        }
-
         function startXoxLocal() {
             const name = document.getElementById('xox-local-name').value.trim();
             if (!name) return alert("Please enter your name!");
             myName = name;
             isLocalGame = true;
-            gameMode = 'XOX';
 
             fetch(`/api/v1/xox/create?playerName=${encodeURIComponent(myName)}&isLocal=true`, { method: 'POST' })
                 .then(res => res.json())
@@ -892,7 +478,6 @@
             if (!name) return alert("Please enter your name!");
             myName = name;
             isLocalGame = false;
-            gameMode = 'XOX';
 
             fetch(`/api/v1/xox/create?playerName=${encodeURIComponent(myName)}&isLocal=false`, { method: 'POST' })
                 .then(res => res.json())
@@ -915,7 +500,6 @@
             myName = name;
             roomId = code;
             isLocalGame = false;
-            gameMode = 'XOX';
 
             fetch(`/api/v1/xox/join?roomId=${roomId}&playerName=${encodeURIComponent(myName)}`, { method: 'POST' })
                 .then(res => {
@@ -1030,227 +614,10 @@
                     desc.innerText = `Player ${session.winner} dominated the board.`;
                 }
                 overlay.style.display = 'flex';
-                playTone(winnerName => winnerName ? 880 : 300, 'square', 0.35);
+                playTone(880, 'sine', 0.4);
             } else {
                 document.getElementById('xox-win-overlay').style.display = 'none';
             }
-        }
-
-        // ==========================================
-        // MAGIC DUEL SECTION
-        // ==========================================
-        window.addEventListener('DOMContentLoaded', () => {
-            fetch('/api/v1/game/spells')
-                .then(res => res.json())
-                .then(data => spellsList = data);
-        });
-
-        function openMagicLobby() {
-            showScreen('magic-lobby-screen');
-        }
-
-        function createMagicGame() {
-            const name = document.getElementById('magic-create-name').value.trim();
-            if (!name) return alert("Wizard Name is required!");
-            myName = name;
-            isLocalGame = false;
-            gameMode = 'MAGIC';
-
-            fetch(`/api/v1/game/create?playerName=${encodeURIComponent(myName)}`, { method: 'POST' })
-                .then(res => res.json())
-                .then(session => {
-                    roomId = session.roomId;
-                    setupMagicUI(session);
-                    startMagicSync();
-                });
-        }
-
-        function joinMagicGame() {
-            const name = document.getElementById('magic-join-name').value.trim();
-            const code = document.getElementById('magic-join-code').value.trim();
-            if (!name || !code) return alert("Enter name and room code!");
-            myName = name;
-            roomId = code;
-            isLocalGame = false;
-            gameMode = 'MAGIC';
-
-            fetch(`/api/v1/game/join?roomId=${roomId}&playerName=${encodeURIComponent(myName)}`, { method: 'POST' })
-                .then(res => {
-                    if (!res.ok) return res.json().then(e => { throw new Error(e.error) });
-                    return res.json();
-                })
-                .then(session => {
-                    setupMagicUI(session);
-                    startMagicSync();
-                })
-                .catch(err => alert(err.message));
-        }
-
-        function setupMagicUI(session) {
-            document.getElementById('magic-code-badge').innerText = session.roomId;
-            document.getElementById('magic-share-code').innerText = session.roomId;
-            
-            renderMagicSpells();
-            syncMagicState(session);
-            showScreen('magic-game-screen');
-        }
-
-        function renderMagicSpells() {
-            const list = document.getElementById('magic-spells-list');
-            list.innerHTML = '';
-            
-            const spellIcons = {
-                'FIREBALL': '🔥',
-                'LIGHTNING': '⚡',
-                'SHIELD': '❄️',
-                'MEDITATE': '🧘',
-                'SPELLSTEAL': '🔮',
-                'ULTIMATE': '💀'
-            };
-
-            spellsList.forEach(spell => {
-                const card = document.createElement('div');
-                card.className = `spell-card`;
-                card.id = `magic-spell-${spell.name}`;
-                card.innerHTML = `
-                    <div class="spell-icon">${spellIcons[spell.name] || '✨'}</div>
-                    <div class="spell-name">${spell.displayName}</div>
-                    <div class="spell-cost">${spell.manaCost} MP</div>
-                    <div class="spell-desc">${spell.description}</div>
-                `;
-                card.onclick = () => selectMagicSpell(spell);
-                list.appendChild(card);
-            });
-        }
-
-        function selectMagicSpell(spell) {
-            const currentMana = parseInt(document.getElementById('magic-p1-mana-val').innerText);
-            if (spell.manaCost > currentMana) {
-                alert('Not enough Mana to cast this spell!');
-                return;
-            }
-
-            document.querySelectorAll('.spell-card').forEach(c => c.classList.remove('selected'));
-            document.getElementById(`magic-spell-${spell.name}`).classList.add('selected');
-
-            // Sound
-            if (spell.name === 'SHIELD') playTone(800, 'sine', 0.2);
-            else if (spell.name === 'MEDITATE') playTone(300, 'triangle', 0.35);
-            else playTone(150, 'sawtooth', 0.4);
-
-            fetch(`/api/v1/game/action?roomId=${roomId}&playerName=${encodeURIComponent(myName)}&action=${spell.name}`, { method: 'POST' })
-                .then(res => res.json())
-                .then(session => syncMagicState(session));
-        }
-
-        function startMagicSync() {
-            updateStatusText('Magic Sync Active', true);
-            if (syncInterval) clearInterval(syncInterval);
-            syncInterval = setInterval(() => {
-                fetch(`/api/v1/game/state/${roomId}`)
-                    .then(res => res.json())
-                    .then(session => syncMagicState(session))
-                    .catch(() => updateStatusText('Sync Offline'));
-            }, 1000);
-        }
-
-        function syncMagicState(session) {
-            const isP1 = session.player1.name === myName;
-            const me = isP1 ? session.player1 : session.player2;
-            const opp = isP1 ? session.player2 : session.player1;
-
-            // My panel
-            document.getElementById('magic-p1-name').innerText = me.name;
-            updateMagicStats('magic-p1', me);
-
-            // Spells lock
-            spellsList.forEach(spell => {
-                const el = document.getElementById(`magic-spell-${spell.name}`);
-                if (el) {
-                    if (spell.manaCost > me.mana) el.classList.add('disabled');
-                    else el.classList.remove('disabled');
-                }
-            });
-
-            // Opponent Join
-            if (!opp) {
-                document.getElementById('magic-opponent-overlay').style.display = 'flex';
-                return;
-            } else {
-                document.getElementById('magic-opponent-overlay').style.display = 'none';
-            }
-
-            // Opponent panel
-            document.getElementById('magic-p2-name').innerText = opp.name;
-            updateMagicStats('magic-p2', opp);
-
-            // Waiting overlay
-            const waitingForOpp = me.selectedAction !== null && opp.selectedAction === null;
-            document.getElementById('magic-wait-select-overlay').style.display = waitingForOpp ? 'flex' : 'none';
-
-            // Ready indicators
-            document.getElementById('magic-p1-indicator').innerText = me.selectedAction ? 'Ready ⚡' : 'Thinking...';
-            document.getElementById('magic-p2-indicator').innerText = opp.selectedAction ? 'Ready ⚡' : 'Thinking...';
-
-            document.getElementById('magic-turn-display').innerText = `Turn ${session.turnNumber}`;
-            
-            // Sync Logs
-            syncMagicLogs(session.logs);
-
-            // End game check
-            if (session.gameOver) {
-                stopSync();
-                showScreen('magic-over-screen');
-                const winTxt = document.getElementById('magic-winner-text');
-                const winDesc = document.getElementById('magic-winner-desc');
-                
-                if (session.winnerName === 'Draw') {
-                    winTxt.innerText = "It's a DRAW!";
-                    winDesc.innerText = "Both wizards fell together in combat.";
-                } else if (session.winnerName === myName) {
-                    winTxt.innerText = "🏆 Victory!";
-                    winDesc.innerText = `You defeated the wizard ${opp.name}!`;
-                    playTone(880, 'sine', 0.4);
-                } else {
-                    winTxt.innerText = "💀 Defeated";
-                    winDesc.innerText = `${opp.name} claims the title of ultimate wizard.`;
-                    playTone(100, 'sawtooth', 0.5);
-                }
-            }
-        }
-
-        function updateMagicStats(prefix, player) {
-            // HP
-            document.getElementById(`${prefix}-hp-label`).innerText = `${player.hp}/100`;
-            document.getElementById(`${prefix}-hp-bar`).style.width = `${player.hp}%`;
-            document.getElementById(`${prefix}-hp-val`).innerText = player.hp;
-
-            // Mana
-            document.getElementById(`${prefix}-mana-label`).innerText = `${player.mana}/100`;
-            document.getElementById(`${prefix}-mana-bar`).style.width = `${player.mana}%`;
-            document.getElementById(`${prefix}-mana-val`).innerText = player.mana;
-
-            // Shield
-            const group = document.getElementById(`${prefix}-shield-group`);
-            if (player.shield > 0) {
-                group.style.display = 'flex';
-                document.getElementById(`${prefix}-shield-label`).innerText = player.shield;
-                document.getElementById(`${prefix}-shield-bar`).style.width = `${Math.min(100, (player.shield / 30) * 100)}%`;
-            } else {
-                group.style.display = 'none';
-            }
-        }
-
-        function syncMagicLogs(logs) {
-            const box = document.getElementById('magic-logs-box');
-            box.innerHTML = '';
-            logs.forEach(log => {
-                const el = document.createElement('div');
-                el.className = 'log-entry';
-                el.innerText = log;
-                box.appendChild(el);
-            });
-            box.scrollTop = box.scrollHeight;
         }
     </script>
 </body>
